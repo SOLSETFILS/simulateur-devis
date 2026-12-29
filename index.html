@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimez votre sol – L'Atelier des Sols & Fils</title>
+<meta name="claude:search" content="Simulateur d'estimation de prix de sol pour L'Atelier des Sols & Fils (Metz). Le visiteur choisit ponçage-vitrification, stratifié/PVC ou parquet, mesure sa pièce, et voit son estimation TTC en direct. Il envoie sa demande directement par WhatsApp, e-mail ou téléphone. Page d'accueil de devis en ligne, calculateur de prix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf3ec,#17120d);--card:light-dark(#ffffff,#221c15);--ink:light-dark(#222323,#f3ece3);--mute:light-dark(#6f6257,#b7a899);
+--line:light-dark(#ecdfd1,#3a2e22);--wal:#222323;--oak:#f18318;--oak2:light-dark(#d9730a,#f59a44);--acc:#012043;--err:#ed4337;--wa:#1faa53}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+.hero{background:var(--wal);color:#f7f2ec;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 120% at 92% -20%,rgba(241,131,24,.33),transparent 60%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--oak)}
+.hero .in{position:relative;z-index:1;max-width:1180px;margin:auto;padding:40px 20px 120px;display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;gap:18px;padding:30px 16px 116px}}
+.hero .eyebrow{display:inline-block;font:700 13px/1.3 Archivo,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--oak2);margin-bottom:14px}
+.hero h1{font-size:clamp(31px,5vw,50px);font-weight:800;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--oak)}
+.hero p{max-width:52ch;color:#e6ddd3;margin:14px 0 0;font-size:17px}
+.art{border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);aspect-ratio:3/2;background:#3a2615}
+.art svg{display:block;width:100%;height:100%}
+@media(max-width:860px){.art{aspect-ratio:16/7}}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:#e6ddd3;font-size:15px}
+.trust span::before{content:"✓ ";color:var(--oak);font-weight:700}
+.wrap{max-width:1180px;margin:-92px auto 0;padding:0 16px 48px;position:relative;display:grid;gap:20px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(30,18,8,.12)}
+.step{display:flex;gap:10px;align-items:baseline;margin:0 0 12px}
+.step b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--oak);color:#fff;display:grid;place-items:center;font:700 14px Archivo,sans-serif}
+.step h2{font-size:20px}
+section+section{margin-top:26px}
+.choices{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.choices{grid-template-columns:minmax(0,1fr)}}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.choice label{display:flex;flex-direction:column;gap:5px;height:100%;border:2px solid var(--line);border-radius:14px;padding:18px 16px;cursor:pointer;min-height:44px;position:relative}
+.choice strong{display:block;font-family:Archivo,sans-serif;font-size:17px;padding-right:26px}
+.choice span{color:var(--mute);font-size:14px}
+.choice .pill{align-self:flex-start;margin-top:4px;font:700 13px Inter,sans-serif;color:var(--oak2);background:light-dark(#fbe9d6,#3a2a18);padding:3px 10px;border-radius:999px}
+.choice input:checked+label{border-color:var(--oak);background:light-dark(#fdf1e6,#2c2016)}
+.choice input:checked+label::after{content:"✓";position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--oak);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.choice input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label,.lbl{font-weight:600;font-size:15px}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.m2{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.m2 input[type=number]{width:130px;font-size:22px;font-weight:600}
+.m2 input[type=range]{flex:1 1 200px;accent-color:var(--oak);height:44px}
+details.help{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details.help summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:15px;color:var(--oak2);list-style:none}
+details.help summary::-webkit-details-marker{display:none}
+details.help[open] summary{border-bottom:1px solid var(--line)}
+.help .in2{padding:14px}
+.rooms{display:grid;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.rooms li{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.rooms button{border:0;background:none;color:var(--err);cursor:pointer;font-size:18px;line-height:1}
+.dims{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.dims .field{margin:0}
+.dims input{width:92px}
+.mini{min-height:46px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--oak);flex:none}
+.opt small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.grid2{display:grid;gap:0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--oak);color:#fff;font:700 17px Archivo,sans-serif;cursor:pointer;margin-top:6px}
+.btn:hover{filter:brightness(1.06)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:6px 0 10px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--oak);flex:none}
+.err{color:var(--err);font-size:14px}
+.price{position:sticky;top:16px}
+.price .tot{font:800 clamp(40px,6vw,56px)/1 Archivo,sans-serif;color:var(--oak2);margin:6px 0 2px}
+.price .sub{color:var(--mute);font-size:15px}
+.lines{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.lines li{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines li.t{font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.sent{display:none;text-align:center;padding:8px 4px}
+.sent h2{font-size:24px;margin-bottom:6px}
+.sent .big{font:800 40px/1 Archivo,sans-serif;color:var(--oak2);margin:10px 0}
+.act{display:flex;flex-direction:column;gap:10px;margin:18px auto 0;max-width:420px}
+.act a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border-radius:12px;font:700 16px Archivo,sans-serif;text-decoration:none}
+.act a.wa{background:var(--wa);color:#fff}
+.act a.ml{background:var(--oak);color:#fff}
+.act a.tel{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.act .cp{min-height:54px;border-radius:12px;border:2px solid var(--oak);background:transparent;color:var(--oak2);font:700 16px Archivo,sans-serif;cursor:pointer}
+.act .cp.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{display:none}
+@media(max-width:860px){.price{position:static}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--wal);color:#f7f2ec;font:700 20px Archivo,sans-serif}.bar a{color:#f7f2ec;font:600 15px Inter,sans-serif;padding:10px 0}body{padding-bottom:64px}}
+.foot{max-width:1180px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);font-size:14px}
+.foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+<div class="htext">
+<span class="eyebrow">L'Atelier des Sols &amp; Fils · Parquet &amp; rénovation à Metz (57)</span>
+<h1>Votre nouveau sol, <em>son prix en une minute</em></h1>
+<p>Quelques clics suffisent pour une première estimation claire, calculée à nos vrais tarifs. Votre projet vous plaît&nbsp;? On vous rappelle sous 48&nbsp;h pour un devis gratuit et sur mesure, sans engagement.</p>
+<div class="trust"><span>Entreprise familiale, 20 ans de métier</span><span>Metz &amp; 40 km autour</span><span>Estimation et devis gratuits</span></div>
+</div>
+<div class="art" id="art"></div>
+</div></div>
+
+<main class="wrap">
+<form class="card" id="f" novalidate>
+<section>
+<div class="step"><b>1</b><h2>Vos travaux</h2></div>
+<div class="choices" id="choices"></div>
+</section>
+
+<section>
+<div class="step"><b>2</b><h2 id="m2t">Votre surface</h2></div>
+<div class="m2">
+<input type="number" id="m2" min="5" max="400" step="1" value="40" inputmode="decimal" aria-label="Surface en m²">
+<span style="font-size:20px;font-weight:600">m²</span>
+<input type="range" id="m2r" min="5" max="200" step="1" value="40" aria-label="Surface (curseur)">
+</div>
+<div class="err" id="m2e"></div>
+<details class="help">
+<summary>Besoin d'aide pour calculer votre surface&nbsp;?</summary>
+<div class="in2">
+<ul class="rooms" id="rooms"></ul>
+<div class="dims">
+<div class="field"><label for="rl">Longueur (m)</label><input type="number" id="rl" min="0.1" step="0.1" inputmode="decimal"></div>
+<div class="field"><label for="rw">Largeur (m)</label><input type="number" id="rw" min="0.1" step="0.1" inputmode="decimal"></div>
+<button type="button" class="mini" id="addRoom">Ajouter la pièce</button>
+</div>
+<div class="note" id="roomTot">Ajoutez vos pièces une à une : le total remplit la surface automatiquement.</div>
+</div>
+</details>
+</section>
+
+<section id="prodSec">
+<div class="step"><b>3</b><h2>Votre revêtement</h2></div>
+<div class="field"><label for="prod">Modèle</label><select id="prod"></select></div>
+</section>
+
+<section>
+<div class="step"><b id="optN">4</b><h2>Options</h2></div>
+<div class="opts" id="opts"></div>
+</section>
+
+<section>
+<div class="step"><b id="coN">5</b><h2>Vos coordonnées</h2></div>
+<div class="grid2">
+<div class="field"><label for="nom">Nom et prénom</label><input type="text" id="nom" autocomplete="name" required></div>
+<div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" autocomplete="tel" required></div>
+<div class="field"><label for="mail">E-mail</label><input type="email" id="mail" autocomplete="email" required></div>
+<div class="field"><label for="ville">Ville du chantier</label><input type="text" id="ville" autocomplete="address-level2" required></div>
+</div>
+<input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="field"><label for="txt">Précisions (facultatif)</label><textarea id="txt" rows="3" placeholder="Pièces concernées, état du sol, date souhaitée…"></textarea></div>
+<label class="consent"><input type="checkbox" id="ok"> J'accepte que L'Atelier des Sols &amp; Fils utilise ces informations pour me recontacter au sujet de ma demande.</label>
+<div class="err" id="fe"></div>
+<button class="btn" id="send" type="submit">Voir mon prix et être rappelé gratuitement</button>
+</section>
+</form>
+
+<aside class="card price" aria-live="polite">
+<div id="pane">
+<div class="lbl" id="pt">Votre estimation</div>
+<div class="tot" id="tot">–</div>
+<div class="sub" id="sub"></div>
+<ul class="lines" id="lines"></ul>
+<p class="note">Estimation TTC calculée avec nos tarifs, TVA à 10 % (logement achevé depuis plus de 2 ans). Le prix définitif est confirmé gratuitement lors de notre visite, selon l'état du support.</p>
+</div>
+<div class="sent" id="sent">
+<div id="sentOk" style="display:none">
+<h2>Merci, votre demande est envoyée ✓</h2>
+<div class="sub">Nous vous rappelons sous 48 h au sujet de votre projet.</div>
+<div class="big" id="sentTot2"></div>
+<p class="note">Un e-mail de confirmation vient de vous être envoyé. À très vite !<br><a href="#" id="back2" style="color:var(--oak2)">← Faire une autre estimation</a></p>
+</div>
+<div id="sentFallback" style="display:none">
+<h2>Votre demande est prête ✓</h2>
+<div class="sub">Dernière étape : envoyez-la nous.</div>
+<div class="big" id="sentTot"></div>
+<div class="act">
+<a class="ml" id="aMail" href="#">Envoyer ma demande par e-mail</a>
+<button type="button" class="cp" id="copy">Copier ma demande</button>
+<a class="tel" href="tel:+33788355424">Ou appeler le 07 88 35 54 24</a>
+</div>
+<p class="note" id="copynote">Appuyez sur <b>« Copier ma demande »</b> puis collez-la dans un mail à <b>solsetfils@gmail.com</b>, ou par SMS au <b>07 88 35 54 24</b>.<br><a href="#" id="back" style="color:var(--oak2)">← Modifier ma demande</a></p>
+</div>
+</div>
+</aside>
+</main>
+
+<div class="bar"><span id="barT">–</span><a href="#pt">Voir le détail</a></div>
+
+<div class="foot">
+<b>L'Atelier des Sols &amp; Fils</b> — 1 rue de la Chapelle, 57640 Argancy · 07 88 35 54 24 · solsetfils@gmail.com
+</div>
+
+<script>
+{
+const TVA=0.10;
+const TEL_WA="33788355424";
+const MAIL="solsetfils@gmail.com";
+const DEPLACEMENT={lib:"Déplacement (zone 1)",pu:45};
+const PRESTA=[
+ {id:"poncage",titre:"Ponçage &amp; vitrification",desc:"Rénover un parquet existant",pic:"p",
+  produits:[{id:"pv",lib:"Vitrificateur mat ou satiné, passage intense",lignes:[{lib:"Ponçage et vitrification",pu:52}]}],options:["meubles"]},
+ {id:"strat",titre:"Stratifié ou PVC clic",desc:"Fourniture et pose",pic:"s",
+  produits:[
+   {id:"s8",lib:"Stratifié 8 mm, 4 chanfreins",lignes:[{lib:"Stratifié 8 mm",pu:24.6125},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
+   {id:"s10",lib:"Stratifié 10 mm, 4 chanfreins",lignes:[{lib:"Stratifié 10 mm",pu:28.52},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
+   {id:"s12",lib:"Stratifié 12 mm, 4 chanfreins",lignes:[{lib:"Stratifié 12 mm",pu:29.97},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
+   {id:"sh",lib:"Stratifié hydrofuge 8 mm (cuisine, salle de bain)",lignes:[{lib:"Stratifié hydrofuge 8 mm",pu:33.61},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
+   {id:"lvt",lib:"Lames LVT rigides à clipser",lignes:[{lib:"Lames LVT rigides",pu:30.45},{lib:"Pose",pu:25}]},
+   {id:"g30",lib:"PVC clic Lifestyle Granit 30",lignes:[{lib:"PVC Lifestyle Granit 30",pu:35.77},{lib:"Pose",pu:25}]},
+   {id:"g55",lib:"PVC clic Lifestyle Granit 55 evo",lignes:[{lib:"PVC Lifestyle Granit 55 evo",pu:46.55},{lib:"Pose",pu:25}]}],options:["depose","meubles"]},
+ {id:"parquet",titre:"Parquet neuf",desc:"Contrecollé ou massif, fourni posé",pic:"q",
+  produits:[
+   {id:"cc1",lib:"Contrecollé chêne brossé vernis mat",lignes:[{lib:"Parquet contrecollé brossé vernis mat",pu:76.30},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
+   {id:"cc2",lib:"Contrecollé chêne Top 4, verni mat",lignes:[{lib:"Parquet contrecollé Top 4",pu:92.40},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
+   {id:"m1",lib:"Chêne massif 14 × 70 mm, verni",lignes:[{lib:"Parquet chêne massif 14 × 70",pu:81.03},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m2",lib:"Chêne massif brut 21 × 140 mm",lignes:[{lib:"Parquet chêne massif brut 21 × 140",pu:98.00},{lib:"Pose parquet massif collé",pu:35}],colle:true}],options:["depose","meubles"]}
+];
+const OPTIONS={depose:{lib:"Dépose et évacuation de l'ancien sol",pu:13.5,m2:true},meubles:{lib:"Déplacement des meubles",pu:300,m2:false}};
+const COLLE={lib:"Colle parquet (fût de 12 kg)",pu:98.80,kgM2:1.3,fut:12};
+
+const $=i=>document.getElementById(i);
+const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let presta=PRESTA[0],rooms=[],last=null;
+
+const perM2TTC=prod=>Math.round(prod.lignes.reduce((a,l)=>a+l.pu,0)*(1+TVA));
+const prestaFrom=p=>Math.min(...p.produits.map(perM2TTC));
+
+$("choices").innerHTML=PRESTA.map((p,i)=>`<div class="choice"><input type="radio" name="presta" id="pr_${p.id}" value="${p.id}" ${i?'':'checked'}><label for="pr_${p.id}"><strong>${p.titre}</strong><span>${esc(p.desc)}</span><span class="pill">dès ${prestaFrom(p)} €/m² TTC</span></label></div>`).join('');
+
+function buildArt(){
+ const W=600,H=400,ph=46,gap=5;
+ const tones=[['#cda575','#9b6a37'],['#bd9057','#89592a'],['#d9b77f','#aa7b42'],['#b5824b','#7c5120'],['#c79a62','#945f2c']];
+ let g='',r='',row=0;
+ for(let y=-12;y<H;y+=ph+gap){
+  const off=row%2?-170:-60;let x=off,col=0;
+  while(x<W){
+   const w=240+((row*2+col)%3)*95,t=tones[(row*2+col)%tones.length],id='w'+row+'_'+col;
+   g+=`<linearGradient id="${id}" x1="0" y1="0" x2="0.12" y2="1"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient>`;
+   r+=`<rect x="${x}" y="${y}" width="${w-gap}" height="${ph}" rx="3" fill="url(#${id})"/><rect x="${x}" y="${y}" width="${w-gap}" height="2" fill="rgba(255,255,255,.12)"/>`;
+   for(let k=0;k<2;k++){const gy=(y+13+k*16).toFixed(0);r+=`<path d="M${x+6} ${gy} q ${(w-12)/2} ${k?3:-3} ${w-12} 0" stroke="rgba(55,30,8,.22)" stroke-width="1.1" fill="none"/>`;}
+   x+=w;col++;
+  }
+  row++;
+ }
+ $("art").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${g}<radialGradient id="hlgt" cx="20%" cy="8%" r="95%"><stop offset="0" stop-color="rgba(255,216,162,.42)"/><stop offset=".6" stop-color="rgba(255,216,162,0)"/></radialGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(20,10,0,.4)"/></linearGradient></defs>${r}<rect width="${W}" height="${H}" fill="url(#hlgt)"/><rect width="${W}" height="${H}" fill="url(#vg)"/></svg>`;
+}
+
+function drawPresta(){
+ const one=presta.produits.length===1;
+ $("prodSec").style.display=one?"none":"";
+ $("prod").innerHTML=presta.produits.map(p=>`<option value="${p.id}">${esc(p.lib)} — ${perM2TTC(p)} €/m² TTC</option>`).join('');
+ const n0=one?3:4;$("optN").textContent=n0;$("coN").textContent=n0+1;
+ $("opts").innerHTML=presta.options.map(k=>{const o=OPTIONS[k];return `<label class="opt"><input type="checkbox" id="op_${k}" data-k="${k}"> ${esc(o.lib)}<small>${o.m2?eur(o.pu*(1+TVA))+" TTC / m²":eur(o.pu*(1+TVA))+" TTC"}</small></label>`}).join('');
+ calc();
+}
+
+function surface(){
+ const v=parseFloat(String($("m2").value).replace(",","."));
+ if(!(v>=5&&v<=400)){$("m2e").textContent="Indiquez une surface entre 5 et 400 m².";return null;}
+ $("m2e").textContent="";return Math.round(v*10)/10;
+}
+
+/* mesure de la pièce */
+function drawRooms(){
+ const tot=rooms.reduce((a,r)=>a+r.a,0);
+ $("rooms").innerHTML=rooms.map((r,i)=>`<li><span>${esc(r.l)} × ${esc(r.w)} m = <b>${r.a.toFixed(1)} m²</b></span><button type="button" data-i="${i}" aria-label="Retirer">×</button></li>`).join('');
+ if(rooms.length){$("roomTot").innerHTML=`Total : <b>${tot.toFixed(1)} m²</b> — reporté dans votre surface.`;$("m2").value=Math.round(tot*10)/10;if(tot<=200)$("m2r").value=Math.round(tot);calc();}
+ else $("roomTot").textContent="Ajoutez vos pièces une à une : le total remplit la surface automatiquement.";
+}
+$("addRoom").addEventListener("click",()=>{
+ const l=parseFloat(String($("rl").value).replace(",",".")),w=parseFloat(String($("rw").value).replace(",","."));
+ if(!(l>0&&w>0)){$("roomTot").textContent="Entrez une longueur et une largeur.";return;}
+ rooms.push({l,w,a:Math.round(l*w*10)/10});$("rl").value="";$("rw").value="";drawRooms();$("rl").focus();
+});
+$("rooms").addEventListener("click",e=>{const i=e.target.dataset?.i;if(i!==undefined){rooms.splice(+i,1);drawRooms();}});
+
+function calc(){
+ const s=surface();
+ const prod=presta.produits.find(p=>p.id===$("prod").value)||presta.produits[0];
+ if(s===null){$("tot").textContent="–";$("barT").textContent="–";$("sub").textContent="";$("lines").innerHTML="";last=null;return;}
+ const L=prod.lignes.map(l=>({lib:l.lib+` (${s} m²)`,ht:l.pu*s}));
+ if(prod.colle){const f=Math.ceil(s*COLLE.kgM2/COLLE.fut);L.push({lib:`${COLLE.lib} × ${f}`,ht:COLLE.pu*f});}
+ presta.options.forEach(k=>{if($("op_"+k)?.checked){const o=OPTIONS[k];L.push({lib:o.lib+(o.m2?` (${s} m²)`:""),ht:o.m2?o.pu*s:o.pu});}});
+ L.push({lib:DEPLACEMENT.lib,ht:DEPLACEMENT.pu});
+ const ht=L.reduce((a,l)=>a+Math.round(l.ht*100)/100,0),tva=Math.round(ht*TVA*100)/100,ttc=ht+tva;
+ const opts=presta.options.filter(k=>$("op_"+k)?.checked).map(k=>OPTIONS[k].lib);
+ last={presta:presta.titre.replace(/&amp;/g,"&"),produit:prod.lib,m2:s,opts,lignes:L.map(l=>({lib:l.lib,ht:Math.round(l.ht*100)/100})),ht:Math.round(ht*100)/100,tva,ttc:Math.round(ttc*100)/100};
+ $("pt").textContent=last.presta+" – "+s+" m²";
+ $("tot").textContent=eur(last.ttc);$("barT").textContent=eur(last.ttc)+" TTC";
+ $("sub").textContent="soit "+eur(last.ttc/s)+" TTC le m², tout compris";
+ $("lines").innerHTML=L.map(l=>`<li><span>${esc(l.lib)}</span><span>${eur(l.ht)} HT</span></li>`).join('')
+  +`<li class="t"><span>Total HT</span><span>${eur(last.ht)}</span></li><li><span>TVA 10 %</span><span>${eur(tva)}</span></li><li class="t"><span>Total TTC</span><span>${eur(last.ttc)}</span></li>`;
+}
+
+document.addEventListener("change",e=>{
+ if(e.target.name==="presta"){presta=PRESTA.find(p=>p.id===e.target.value);drawPresta();}
+ else if(e.target.id==="prod"||e.target.id?.startsWith("op_"))calc();
+});
+$("m2").addEventListener("input",()=>{const v=parseFloat($("m2").value);if(v>=5&&v<=200)$("m2r").value=v;calc();});
+$("m2r").addEventListener("input",()=>{$("m2").value=$("m2r").value;calc();});
+
+/* envoi : message prérempli vers Thomas */
+function buildMsg(){
+ const nom=$("nom").value.trim(),tel=$("tel").value.trim(),mail=$("mail").value.trim(),ville=$("ville").value.trim(),txt=$("txt").value.trim();
+ const lines=[
+  "Bonjour, je souhaite un devis via votre simulateur.","",
+  "• Travaux : "+last.presta,
+  "• Revêtement : "+last.produit,
+  "• Surface : "+last.m2+" m²",
+  "• Options : "+(last.opts.length?last.opts.join(", "):"aucune"),
+  "• Estimation affichée : "+eur(last.ttc)+" TTC","",
+  "• Nom : "+nom,
+  "• Téléphone : "+tel];
+ if(mail)lines.push("• E-mail : "+mail);
+ lines.push("• Ville du chantier : "+ville);
+ if(txt)lines.push("• Précisions : "+txt);
+ return {nom,txt:lines.join("\n")};
+}
+
+function showFallback(n,txt){
+ $("aMail").href="mailto:"+MAIL+"?subject="+encodeURIComponent("Demande de devis en ligne – "+n)+"&body="+encodeURIComponent(txt);
+ $("sentTot").textContent=eur(last.ttc)+" TTC";
+ $("sentOk").style.display="none";$("sentFallback").style.display="block";
+}
+function showOk(){
+ $("sentTot2").textContent=eur(last.ttc)+" TTC";
+ $("sentFallback").style.display="none";$("sentOk").style.display="block";
+}
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();calc();
+ const fe=$("fe");fe.textContent="";
+ const nom=$("nom").value.trim(),tel=$("tel").value.trim(),mail=$("mail").value.trim(),ville=$("ville").value.trim();
+ const miss=[];if(!last)miss.push("la surface");if(!nom)miss.push("votre nom");if(!/\d{6,}/.test(tel.replace(/\D/g,"")))miss.push("un téléphone valide");
+ if(!mail||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))miss.push("un e-mail valide");
+ if(!ville)miss.push("la ville du chantier");
+ if(!$("ok").checked)miss.push("votre accord pour être recontacté");
+ if(miss.length){fe.textContent="Il manque : "+miss.join(", ")+".";return;}
+
+ const {nom:n,txt}=buildMsg();
+ const btn=$("send");btn.disabled=true;btn.textContent="Envoi en cours…";
+ $("pane").style.display="none";$("sent").style.display="block";
+ $("sentFallback").style.display="none";$("sentOk").style.display="none";
+ $("sent").scrollIntoView({behavior:"smooth",block:"start"});
+
+ const payload={nom,tel,mail,ville,presta:last.presta,produit:last.produit,m2:String(last.m2),
+  opts:last.opts.join(", "),prix:eur(last.ttc)+" TTC",precisions:$("txt").value.trim(),website:$("website").value};
+ try{
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),12000);
+  const r=await fetch("https://formsubmit.co/ajax/solsetfils@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Demande de devis en ligne – "+n,_template:"table",_captcha:"false",_autoresponse:"Bonjour, nous avons bien reçu votre demande. Nous vous rappelons sous 48 h au sujet de votre projet. — L'Atelier des Sols & Fils",email:mail,message:txt},payload)),signal:ctrl.signal});
+  clearTimeout(to);
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&(d.success==="true"||d.success===true)){showOk();}
+  else{showFallback(n,txt);if(d&&d.error)fe.textContent=d.error;}
+ }catch(err){
+  // serveur non joignable (aperçu hors serveur, hors-ligne) : repli manuel
+  showFallback(n,txt);
+ }finally{
+  btn.disabled=false;btn.textContent="Voir mon prix et être rappelé gratuitement";
+ }
+});
+function resetForm(){
+ $("sent").style.display="none";$("pane").style.display="block";
+ ["nom","tel","mail","ville","txt"].forEach(i=>{if($(i))$(i).value="";});
+ if($("ok"))$("ok").checked=false;
+}
+$("back").addEventListener("click",e=>{e.preventDefault();$("sent").style.display="none";$("pane").style.display="block";});
+$("back2").addEventListener("click",e=>{e.preventDefault();resetForm();});
+$("copy").addEventListener("click",async()=>{
+ const {txt}=buildMsg();const b=$("copy");
+ try{await navigator.clipboard.writeText(txt);}
+ catch{const t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.focus();t.select();try{document.execCommand("copy");}catch{}t.remove();}
+ b.textContent="Demande copiée ✓";b.classList.add("ok");
+ setTimeout(()=>{b.textContent="Copier ma demande";b.classList.remove("ok");},2500);
+});
+
+buildArt();
+drawPresta();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
