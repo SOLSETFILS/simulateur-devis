@@ -1,0 +1,17 @@
+{
+  "name": "atelier-sols-fils-devis",
+  "version": "1.0.0",
+  "description": "Simulateur de devis en ligne de L'Atelier des Sols & Fils — envoie les demandes par e-mail.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.14"
+  }
+}
