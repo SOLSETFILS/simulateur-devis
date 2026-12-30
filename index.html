@@ -138,9 +138,9 @@ details.help[open] summary{border-bottom:1px solid var(--line)}
 <section>
 <div class="step"><b>2</b><h2 id="m2t">Votre surface</h2></div>
 <div class="m2">
-<input type="number" id="m2" min="5" max="400" step="1" value="40" inputmode="decimal" aria-label="Surface en m²">
+<input type="number" id="m2" min="1" max="400" step="1" value="1" inputmode="decimal" aria-label="Surface en m²">
 <span style="font-size:20px;font-weight:600">m²</span>
-<input type="range" id="m2r" min="5" max="200" step="1" value="40" aria-label="Surface (curseur)">
+<input type="range" id="m2r" min="1" max="200" step="1" value="1" aria-label="Surface (curseur)">
 </div>
 <div class="err" id="m2e"></div>
 <details class="help">
@@ -163,7 +163,7 @@ details.help[open] summary{border-bottom:1px solid var(--line)}
 </section>
 
 <section>
-<div class="step"><b id="optN">4</b><h2>Options</h2></div>
+<div class="step"><b id="optN">4</b><h2>Finitions &amp; options</h2></div>
 <div class="opts" id="opts"></div>
 </section>
 
@@ -237,28 +237,49 @@ const IMG={"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGB
 const TEL_WA="33788355424";
 const MAIL="solsetfils@gmail.com";
 const DEPLACEMENT={lib:"Déplacement (zone 1)",pu:45};
-const QR=8.58;
 const PRESTA=[
  {id:"poncage",titre:"Ponçage &amp; vitrification",desc:"Rénover un parquet existant",pic:"p",
-  produits:[{id:"pv",lib:"Vitrificateur mat ou satiné, passage intense",lignes:[{lib:"Ponçage et vitrification",pu:52}]}],options:["meubles"]},
- {id:"strat",titre:"Stratifié ou PVC clic",desc:"Fourni, posé, plinthes comprises",pic:"s",
+  produits:[{id:"pv",lib:"Vitrificateur mat ou satiné, passage intense",lignes:[{lib:"Ponçage et vitrification",pu:52}]}]},
+ {id:"strat",titre:"Stratifié ou PVC clic",desc:"Fourni et posé, finitions au choix",pic:"s",
   produits:[
    {id:"s8",lib:"Stratifié 8 mm, 4 chanfreins",lignes:[{lib:"Stratifié 8 mm",pu:24.6125},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
    {id:"s10",lib:"Stratifié 10 mm, 4 chanfreins",lignes:[{lib:"Stratifié 10 mm",pu:28.52},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
    {id:"s12",lib:"Stratifié 12 mm, 4 chanfreins",lignes:[{lib:"Stratifié 12 mm",pu:29.97},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
-   {id:"sh",lib:"Stratifié hydrofuge 8 mm (cuisine, salle de bain)",lignes:[{lib:"Stratifié hydrofuge 8 mm",pu:33.61},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
+   {id:"s14",lib:"Stratifié 14 mm, 4 chanfreins",lignes:[{lib:"Stratifié 14 mm",pu:42.03},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
+   {id:"sh",lib:"Stratifié hydrofuge 8 mm (cuisine, SdB)",lignes:[{lib:"Stratifié hydrofuge 8 mm",pu:33.61},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
    {id:"lvt",lib:"Lames LVT rigides à clipser",lignes:[{lib:"Lames LVT rigides",pu:30.45},{lib:"Pose",pu:25}]},
    {id:"g30",lib:"PVC clic Lifestyle Granit 30",lignes:[{lib:"PVC Lifestyle Granit 30",pu:35.77},{lib:"Pose",pu:25}]},
-   {id:"g55",lib:"PVC clic Lifestyle Granit 55 evo",lignes:[{lib:"PVC Lifestyle Granit 55 evo",pu:46.55},{lib:"Pose",pu:25}]}],options:["depose","meubles"]},
- {id:"parquet",titre:"Parquet neuf",desc:"Contrecollé ou massif, fourni posé",pic:"q",
+   {id:"g55",lib:"PVC clic Lifestyle Granit 55 evo",lignes:[{lib:"PVC Lifestyle Granit 55 evo",pu:46.55},{lib:"Pose",pu:25}]},
+   {id:"id33",lib:"PVC clic Live Style ID33",lignes:[{lib:"PVC clic Live Style ID33",pu:33.5},{lib:"Pose",pu:25}]},
+   {id:"coretec",lib:"Coretec Naturals Forest 50",lignes:[{lib:"Coretec Naturals Forest 50",pu:61.2333},{lib:"Pose",pu:25}]},
+   {id:"sola33",lib:"Vinyle en lé SOLA DUR 33",lignes:[{lib:"Vinyle SOLA DUR 33",pu:24.14},{lib:"Pose",pu:25}]},
+   {id:"sola43",lib:"Vinyle en lé SOLA DUR 43",lignes:[{lib:"Vinyle SOLA DUR 43",pu:27.74},{lib:"Pose",pu:25}]},
+   {id:"solatech",lib:"Vinyle en lé SOLA TECH 33",lignes:[{lib:"Vinyle SOLA TECH 33",pu:23.32},{lib:"Pose",pu:25}]}]},
+ {id:"parquet",titre:"Parquet neuf",desc:"Contrecollé, massif ou chevron",pic:"q",
   produits:[
-   {id:"cc1",lib:"Contrecollé chêne brossé vernis mat",lignes:[{lib:"Parquet contrecollé brossé vernis mat",pu:76.30},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
-   {id:"cc2",lib:"Contrecollé chêne Top 4, verni mat",lignes:[{lib:"Parquet contrecollé Top 4",pu:92.40},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
-   {id:"m1",lib:"Chêne massif 14 × 70 mm, verni",lignes:[{lib:"Parquet chêne massif 14 × 70",pu:81.03},{lib:"Pose parquet massif collé",pu:35}],colle:true},
-   {id:"m2",lib:"Chêne massif brut 21 × 140 mm",lignes:[{lib:"Parquet chêne massif brut 21 × 140",pu:98.00},{lib:"Pose parquet massif collé",pu:35}],colle:true}],options:["depose","meubles"]}
+   {id:"cc1",lib:"Contrecollé chêne brossé verni mat",lignes:[{lib:"Parquet contrecollé brossé verni mat",pu:76.3},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
+   {id:"cc2",lib:"Contrecollé chêne Top 4 verni mat",lignes:[{lib:"Parquet contrecollé Top 4",pu:92.4},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
+   {id:"cc3",lib:"Contrecollé chêne Point de Hongrie",lignes:[{lib:"Parquet contrecollé Point de Hongrie",pu:158.1},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose parquet contrecollé",pu:30}]},
+   {id:"m_col303",lib:"Chêne massif col 303 — 14 × 70 mm verni",lignes:[{lib:"Parquet chêne massif col 303",pu:81.03},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_pa1",lib:"Chêne massif PA1 brut — 21 × 140 mm",lignes:[{lib:"Parquet chêne massif PA1 brut",pu:98.0},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_rua170",lib:"Chêne massif RUA scié verni — 21 × 170 mm",lignes:[{lib:"Parquet chêne massif RUA 21×170",pu:101.29},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_ba281",lib:"Chêne massif bâton rompu col 281 — 15 × 90 mm",lignes:[{lib:"Parquet chêne massif bâton rompu col 281",pu:61.6},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_barua",lib:"Chêne massif bâton rompu brossé verni RUA",lignes:[{lib:"Parquet chêne massif bâton rompu RUA",pu:95.16},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_ph211",lib:"Chêne massif Point de Hongrie 211 — 21 × 90 mm",lignes:[{lib:"Parquet chêne massif Point de Hongrie 211",pu:149.48},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_ph221",lib:"Chêne massif Point de Hongrie col 221",lignes:[{lib:"Parquet chêne massif Point de Hongrie 221",pu:149.78},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_302b",lib:"Chêne massif 302B blanchi brossé — 14 × 90 mm",lignes:[{lib:"Parquet chêne massif 302B blanchi brossé",pu:119.33},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_342b",lib:"Chêne massif 342B pain d'épices brossé huilé",lignes:[{lib:"Parquet chêne massif 342B pain d'épices",pu:111.83},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_116",lib:"Chêne massif COL 116S4 huilé",lignes:[{lib:"Parquet chêne massif COL 116S4 huilé",pu:121.66},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_pa06",lib:"Chêne massif PA06 Haussmannien",lignes:[{lib:"Parquet chêne massif PA06 Haussmannien",pu:130.52},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_pa5",lib:"Chêne massif PA5 doré antique",lignes:[{lib:"Parquet chêne massif PA5 doré antique",pu:116.05},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_auth",lib:"Chêne massif Authentique blanchi brossé — 70 × 14 mm",lignes:[{lib:"Parquet chêne massif Authentique blanchi",pu:92.49},{lib:"Pose parquet massif collé",pu:35}],colle:true},
+   {id:"m_merbau",lib:"Parquet massif Merbau",lignes:[{lib:"Parquet massif Merbau",pu:93.5},{lib:"Pose parquet massif collé",pu:35}],colle:true}]}
 ];
-const OPTIONS={depose:{lib:"Dépose et évacuation de l'ancien sol",pu:13.5,m2:true},meubles:{lib:"Déplacement des meubles",pu:300,m2:false}};
 const COLLE={lib:"Colle parquet (fût de 12 kg)",pu:98.80,kgM2:1.3,fut:12};
+const PL={none:["— Aucune —",0],recouvrement:["Plinthe de recouvrement blanc",5.54],parkea:["Plinthe Parkea (couleur au choix)",8.60],massif:["Plinthe chêne massif",14.5],anglaise:["Plinthe à l'anglaise",18.7]};
+const POSEPL=5.5,QR=3.08,JOINT=2.62,RABOT=25,MEUBLES=300,DEPOSE=13.5;
+const SEUIL={none:["— Aucune —",0],couleur:["Barre de seuil couleur assortie",26.09],alu:["Barre de seuil alu",25]};
+const mlEst=s=>Math.max(1,Math.round(4*Math.sqrt(s)));
 
 const $=i=>document.getElementById(i);
 const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
@@ -306,13 +327,24 @@ function drawPresta(){
  $("prodSec").style.display=one?"none":"";
  $("prod").innerHTML=presta.produits.map(p=>`<option value="${p.id}">${esc(p.lib)} — ${perM2TTC(p)} €/m² TTC</option>`).join('');
  const n0=one?3:4;$("optN").textContent=n0;$("coN").textContent=n0+1;
- $("opts").innerHTML=presta.options.map(k=>{const o=OPTIONS[k];return `<label class="opt"><input type="checkbox" id="op_${k}" data-k="${k}"> ${esc(o.lib)}<small>${o.m2?eur(o.pu*(1+TVA))+" TTC / m²":eur(o.pu*(1+TVA))+" TTC"}</small></label>`}).join('');
+ {const neuf=presta.id!=="poncage";let g="";
+  if(neuf){
+   g+='<div class="field"><label class="lbl" for="ex_pl">Plinthes (au choix)</label><select id="ex_pl">'+Object.keys(PL).map(k=>`<option value="${k}">${esc(PL[k][0])}${k!=="none"?" — "+eur((PL[k][1]+POSEPL)*(1+TVA))+" TTC/m posé":""}</option>`).join('')+'</select></div>';
+   g+='<label class="opt"><input type="checkbox" id="ex_qr"> Quart de rond blanc<small>'+eur(QR*(1+TVA))+' TTC / m²</small></label>';
+   g+='<label class="opt"><input type="checkbox" id="ex_joint"> Joint acrylique<small>'+eur(JOINT*(1+TVA))+' TTC / m²</small></label>';
+   g+='<div class="field"><label class="lbl" for="ex_seuil">Barre de seuil (au choix)</label><select id="ex_seuil">'+Object.keys(SEUIL).map(k=>`<option value="${k}">${esc(SEUIL[k][0])}${k!=="none"?" — "+eur(SEUIL[k][1]*(1+TVA))+" TTC/u":""}</option>`).join('')+'</select></div>';
+   g+='<div class="field"><label class="lbl" for="ex_seuilN">Nombre de barres de seuil</label><input type="number" id="ex_seuilN" min="0" step="1" value="0" inputmode="numeric"></div>';
+  }
+  g+='<div class="field"><label class="lbl" for="ex_portes">Nombre de portes à raboter</label><input type="number" id="ex_portes" min="0" step="1" value="0" inputmode="numeric"></div>';
+  g+='<label class="opt"><input type="checkbox" id="ex_meubles"> Déplacement des meubles<small>'+eur(MEUBLES*(1+TVA))+' TTC</small></label>';
+  if(neuf)g+='<label class="opt"><input type="checkbox" id="ex_depose"> Dépose et évacuation de l\'ancien sol<small>'+eur(DEPOSE*(1+TVA))+' TTC / m²</small></label>';
+  $("opts").innerHTML=g;}
  calc();
 }
 
 function surface(){
  const v=parseFloat(String($("m2").value).replace(",","."));
- if(!(v>=5&&v<=400)){$("m2e").textContent="Indiquez une surface entre 5 et 400 m².";return null;}
+ if(!(v>=1&&v<=400)){$("m2e").textContent="Indiquez une surface entre 1 et 400 m².";return null;}
  $("m2e").textContent="";return Math.round(v*10)/10;
 }
 
@@ -335,13 +367,24 @@ function calc(){
  const prod=presta.produits.find(p=>p.id===$("prod").value)||presta.produits[0];
  if(s===null){$("tot").textContent="–";$("barT").textContent="–";$("sub").textContent="";$("lines").innerHTML="";last=null;return;}
  const L=prod.lignes.map(l=>({lib:l.lib+` (${s} m²)`,ht:l.pu*s}));
- if(presta.id==="strat"){const ml=Math.max(1,Math.round(4*Math.sqrt(s)));L.push({lib:"Plinthes quart de rond, fournies et posées (≈ "+ml+" m)",ht:ml*QR});}
  if(prod.colle){const f=Math.ceil(s*COLLE.kgM2/COLLE.fut);L.push({lib:`${COLLE.lib} × ${f}`,ht:COLLE.pu*f});}
- presta.options.forEach(k=>{if($("op_"+k)?.checked){const o=OPTIONS[k];L.push({lib:o.lib+(o.m2?` (${s} m²)`:""),ht:o.m2?o.pu*s:o.pu});}});
+ const neuf=presta.id!=="poncage",ex=[];
+ if(neuf){
+  const plk=$("ex_pl")?.value;
+  if(plk&&plk!=="none"){const m=mlEst(s);ex.push({lib:PL[plk][0]+", fournies et posées (≈ "+m+" m)",ht:m*(PL[plk][1]+POSEPL)});}
+  if($("ex_qr")?.checked)ex.push({lib:"Quart de rond blanc ("+s+" m²)",ht:QR*s});
+  if($("ex_joint")?.checked)ex.push({lib:"Joint acrylique ("+s+" m²)",ht:JOINT*s});
+  const sk=$("ex_seuil")?.value,sn=parseInt($("ex_seuilN")?.value)||0;
+  if(sk&&sk!=="none"&&sn>0)ex.push({lib:SEUIL[sk][0]+" × "+sn,ht:SEUIL[sk][1]*sn});
+  if($("ex_depose")?.checked)ex.push({lib:"Dépose et évacuation de l'ancien sol ("+s+" m²)",ht:DEPOSE*s});
+ }
+ const portes=parseInt($("ex_portes")?.value)||0;
+ if(portes>0)ex.push({lib:"Rabotage de portes × "+portes,ht:RABOT*portes});
+ if($("ex_meubles")?.checked)ex.push({lib:"Déplacement des meubles",ht:MEUBLES});
+ ex.forEach(e=>L.push(e));
  L.push({lib:DEPLACEMENT.lib,ht:DEPLACEMENT.pu});
  const ht=L.reduce((a,l)=>a+Math.round(l.ht*100)/100,0),tva=Math.round(ht*TVA*100)/100,ttc=ht+tva;
- const opts=presta.options.filter(k=>$("op_"+k)?.checked).map(k=>OPTIONS[k].lib);
- last={presta:presta.titre.replace(/&amp;/g,"&"),produit:prod.lib,m2:s,opts,lignes:L.map(l=>({lib:l.lib,ht:Math.round(l.ht*100)/100})),ht:Math.round(ht*100)/100,tva,ttc:Math.round(ttc*100)/100};
+ last={presta:presta.titre.replace(/&amp;/g,"&"),produit:prod.lib,m2:s,opts:ex.map(e=>e.lib),lignes:L.map(l=>({lib:l.lib,ht:Math.round(l.ht*100)/100})),ht:Math.round(ht*100)/100,tva,ttc:Math.round(ttc*100)/100};
  $("pt").textContent=last.presta+" – "+s+" m²";
  $("tot").textContent=eur(last.ttc);$("barT").textContent=eur(last.ttc)+" TTC";
  $("sub").textContent="soit "+eur(last.ttc/s)+" TTC le m², tout compris";
@@ -351,10 +394,11 @@ function calc(){
 
 document.addEventListener("change",e=>{
  if(e.target.name==="presta"){presta=PRESTA.find(p=>p.id===e.target.value);drawPresta();}
- else if(e.target.id==="prod"||e.target.id?.startsWith("op_"))calc();
+ else if(e.target.id==="prod"||e.target.id?.startsWith("ex_"))calc();
 });
-$("m2").addEventListener("input",()=>{const v=parseFloat($("m2").value);if(v>=5&&v<=200)$("m2r").value=v;calc();});
+$("m2").addEventListener("input",()=>{const v=parseFloat($("m2").value);if(v>=1&&v<=200)$("m2r").value=v;calc();});
 $("m2r").addEventListener("input",()=>{$("m2").value=$("m2r").value;calc();});
+document.addEventListener("input",e=>{if(e.target.id&&e.target.id.indexOf("ex_")===0)calc();});
 
 /* envoi : message prérempli vers Thomas */
 function buildMsg(){
