@@ -237,15 +237,16 @@ const IMG={"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGB
 const TEL_WA="33788355424";
 const MAIL="solsetfils@gmail.com";
 const DEPLACEMENT={lib:"Déplacement (zone 1)",pu:45};
+const QR=8.58;
 const PRESTA=[
  {id:"poncage",titre:"Ponçage &amp; vitrification",desc:"Rénover un parquet existant",pic:"p",
   produits:[{id:"pv",lib:"Vitrificateur mat ou satiné, passage intense",lignes:[{lib:"Ponçage et vitrification",pu:52}]}],options:["meubles"]},
- {id:"strat",titre:"Stratifié ou PVC clic",desc:"Fourniture et pose",pic:"s",
+ {id:"strat",titre:"Stratifié ou PVC clic",desc:"Fourni, posé, plinthes comprises",pic:"s",
   produits:[
-   {id:"s8",lib:"Stratifié 8 mm, 4 chanfreins",lignes:[{lib:"Stratifié 8 mm",pu:24.6125},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
-   {id:"s10",lib:"Stratifié 10 mm, 4 chanfreins",lignes:[{lib:"Stratifié 10 mm",pu:28.52},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
-   {id:"s12",lib:"Stratifié 12 mm, 4 chanfreins",lignes:[{lib:"Stratifié 12 mm",pu:29.97},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
-   {id:"sh",lib:"Stratifié hydrofuge 8 mm (cuisine, salle de bain)",lignes:[{lib:"Stratifié hydrofuge 8 mm",pu:33.61},{lib:"Sous-couche liège et caoutchouc",pu:9.88},{lib:"Pose stratifié",pu:25}]},
+   {id:"s8",lib:"Stratifié 8 mm, 4 chanfreins",lignes:[{lib:"Stratifié 8 mm",pu:24.6125},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
+   {id:"s10",lib:"Stratifié 10 mm, 4 chanfreins",lignes:[{lib:"Stratifié 10 mm",pu:28.52},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
+   {id:"s12",lib:"Stratifié 12 mm, 4 chanfreins",lignes:[{lib:"Stratifié 12 mm",pu:29.97},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
+   {id:"sh",lib:"Stratifié hydrofuge 8 mm (cuisine, salle de bain)",lignes:[{lib:"Stratifié hydrofuge 8 mm",pu:33.61},{lib:"Sous-couche",pu:4},{lib:"Pose stratifié",pu:25}]},
    {id:"lvt",lib:"Lames LVT rigides à clipser",lignes:[{lib:"Lames LVT rigides",pu:30.45},{lib:"Pose",pu:25}]},
    {id:"g30",lib:"PVC clic Lifestyle Granit 30",lignes:[{lib:"PVC Lifestyle Granit 30",pu:35.77},{lib:"Pose",pu:25}]},
    {id:"g55",lib:"PVC clic Lifestyle Granit 55 evo",lignes:[{lib:"PVC Lifestyle Granit 55 evo",pu:46.55},{lib:"Pose",pu:25}]}],options:["depose","meubles"]},
@@ -334,6 +335,7 @@ function calc(){
  const prod=presta.produits.find(p=>p.id===$("prod").value)||presta.produits[0];
  if(s===null){$("tot").textContent="–";$("barT").textContent="–";$("sub").textContent="";$("lines").innerHTML="";last=null;return;}
  const L=prod.lignes.map(l=>({lib:l.lib+` (${s} m²)`,ht:l.pu*s}));
+ if(presta.id==="strat"){const ml=Math.max(1,Math.round(4*Math.sqrt(s)));L.push({lib:"Plinthes quart de rond, fournies et posées (≈ "+ml+" m)",ht:ml*QR});}
  if(prod.colle){const f=Math.ceil(s*COLLE.kgM2/COLLE.fut);L.push({lib:`${COLLE.lib} × ${f}`,ht:COLLE.pu*f});}
  presta.options.forEach(k=>{if($("op_"+k)?.checked){const o=OPTIONS[k];L.push({lib:o.lib+(o.m2?` (${s} m²)`:""),ht:o.m2?o.pu*s:o.pu});}});
  L.push({lib:DEPLACEMENT.lib,ht:DEPLACEMENT.pu});
